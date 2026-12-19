@@ -1,0 +1,10 @@
+
+#Tells what raw tables already exist in our database
+
+version: 2
+
+sources:
+  - name: taxi
+    schema: staging
+    tables:
+      - name: trips
