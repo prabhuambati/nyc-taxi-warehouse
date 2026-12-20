@@ -1,0 +1,13 @@
+nyc_taxi_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: host.docker.internal
+      port: 5433
+      user: "{{ env_var('PGUSER') }}"
+      password: "{{ env_var('PGPASSWORD') }}"
+      dbname: taxi_warehouse
+      schema: analytics
+      threads: 4
+      keepalives_idle: 0

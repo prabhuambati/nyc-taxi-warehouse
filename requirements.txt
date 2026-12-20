@@ -1,7 +1,7 @@
 delta-spark==3.3.2
-importlib_metadata==10.2.0
 lazy-importer==0.1.0
 py4j==0.10.9.7
-pyspark==3.5.5
-zipp==4.1.2
+pyspark==3.5.4
 deltalake
+psycopg[binary]
+pytest

@@ -3,26 +3,72 @@ version: 2
 models:
   - name: mart_daily_zone_trips
     columns:
+      - name: source_month
+        data_tests:
+          - not_null
+
       - name: date_key
         data_tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_key
+              to: ref('dim_date')
+              field: date_key
 
       - name: location_id
         data_tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_zone')
-                field: location_id
+              to: ref('dim_zone')
+              field: location_id
 
       - name: total_trips
         data_tests:
           - not_null
 
       - name: total_revenue
+        data_tests:
+          - not_null
+
+      - name: avg_fare
+        data_tests:
+          - not_null
+
+      - name: avg_distance
+        data_tests:
+          - not_null
+
+  - name: mart_weekday_hour_trips
+    columns:
+      - name: source_month
+        data_tests:
+          - not_null
+
+      - name: weekday_number
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6, 7]
+
+      - name: pickup_hour
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+
+      - name: total_trips
+        data_tests:
+          - not_null
+
+  - name: mart_rejection_reasons
+    columns:
+      - name: source_month
+        data_tests:
+          - not_null
+
+      - name: rejection_reason
+        data_tests:
+          - not_null
+
+      - name: rejected_trips
         data_tests:
           - not_null

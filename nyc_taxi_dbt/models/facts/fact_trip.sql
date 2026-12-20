@@ -1,7 +1,15 @@
+{% set source_month = var('month', none) %}
+
+{% if is_incremental() and source_month is none %}
+    {{ exceptions.raise_compiler_error(
+        "Incremental fact_trip builds require --vars '{month: YYYY-MM}'"
+    ) }}
+{% endif %}
+
 {{ config(
     materialized='incremental',
-    unique_key='trip_key',
-    incremental_strategy='delete+insert'
+    incremental_strategy='append',
+    pre_hook="{{ delete_fact_month() }}"
 ) }}
 
 SELECT
@@ -52,3 +60,7 @@ LEFT JOIN {{ ref('dim_zone') }} AS dropoff_zone
 
 LEFT JOIN {{ ref('dim_payment_type') }} AS payment
     ON t.payment_type = payment.payment_type_key
+
+{% if source_month is not none %}
+WHERE t.source_month = '{{ source_month }}'
+{% endif %}

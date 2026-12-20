@@ -12,35 +12,35 @@ models:
         data_tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_key
+              to: ref('dim_date')
+              field: date_key
 
       - name: dropoff_date_key
         data_tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_key
+              to: ref('dim_date')
+              field: date_key
 
       - name: pickup_location_id
         data_tests:
+          - not_null
           - relationships:
-              arguments:
-                to: ref('dim_zone')
-                field: location_id
+              to: ref('dim_zone')
+              field: location_id
 
       - name: dropoff_location_id
         data_tests:
+          - not_null
           - relationships:
-              arguments:
-                to: ref('dim_zone')
-                field: location_id
+              to: ref('dim_zone')
+              field: location_id
 
       - name: payment_type_key
         data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1, 2, 3, 4, 5, 6]
           - relationships:
-              arguments:
-                to: ref('dim_payment_type')
-                field: payment_type_key
+              to: ref('dim_payment_type')
+              field: payment_type_key

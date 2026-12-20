@@ -3,6 +3,10 @@ from pathlib import Path
 import json
 from datetime import datetime, timezone
 import pyarrow.parquet as pq
+import argparse
+import re
+import urllib.request
+
 
 
 def sha256_file(path: str | Path) -> str:
@@ -44,3 +48,39 @@ def ingest_parquet( parquet_path: str | Path, manifest_path: str | Path = "data/
     return record
 
 
+
+
+def download_month(month: str) -> Path:
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
+        raise ValueError(f"Invalid month: {month}")
+
+    data_dir = Path("data")
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    file_path = data_dir / f"yellow_tripdata_{month}.parquet"
+
+    if file_path.exists():
+        print(f"File already exists: {file_path}")
+        ingest_parquet(file_path)
+        return file_path
+
+    url = (
+        "https://d37ci6vzurychx.cloudfront.net/trip-data/"
+        f"yellow_tripdata_{month}.parquet"
+    )
+
+    print(f"Downloading {url}")
+    urllib.request.urlretrieve(url, file_path)
+
+    record = ingest_parquet(file_path)
+    print(f"Downloaded and recorded: {record['file_name']}")
+
+    return file_path
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--month", required=True)
+    args = parser.parse_args()
+
+    download_month(args.month)

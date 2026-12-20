@@ -8,3 +8,4 @@ sources:
     schema: staging
     tables:
       - name: trips
+      - name: trip_rejections

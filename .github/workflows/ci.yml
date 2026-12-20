@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: taxi
+          POSTGRES_PASSWORD: taxi
+          POSTGRES_DB: taxi_warehouse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxi -d taxi_warehouse"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGDATABASE: taxi_warehouse
+      PGUSER: taxi
+      PGPASSWORD: taxi
+      DBT_PROFILES_DIR: ci
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install project and CI tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install ruff dbt-core==1.8.5 dbt-postgres==1.8.2
+      - name: Lint
+        run: ruff check src tests
+      - name: Test Python pipeline
+        run: PYTHONPATH=src python -m pytest -q
+      - name: Prepare dbt fixture
+        run: psql -v ON_ERROR_STOP=1 -f tests/fixtures/staging_sample.sql
+      - name: Build dbt models and tests
+        run: >-
+          dbt build
+          --project-dir nyc_taxi_dbt
+          --profiles-dir ci
+          --vars '{"month": "2026-01"}'

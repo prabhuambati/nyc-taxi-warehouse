@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="title description">
+  <title id="title">NYC Taxi Lakehouse architecture</title>
+  <desc id="description">Monthly TLC Parquet files flow through ingestion, Delta Bronze and Silver, PostgreSQL staging, dbt warehouse models, and a Metabase dashboard, orchestrated by Airflow.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52627a"/>
+    </marker>
+    <style>
+      .box { fill: #f7f9fc; stroke: #8a9ab0; stroke-width: 2; rx: 12; }
+      .core { fill: #eaf2ff; stroke: #3267b2; stroke-width: 2; rx: 12; }
+      .output { fill: #edf7f2; stroke: #42806a; stroke-width: 2; rx: 12; }
+      .title { font: 600 18px sans-serif; fill: #1d2939; }
+      .detail { font: 14px sans-serif; fill: #475467; }
+      .flow { stroke: #52627a; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .orchestration { stroke: #3267b2; stroke-width: 2; stroke-dasharray: 8 6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="28" y="28" width="1064" height="82" class="core"/>
+  <text x="54" y="62" class="title">Airflow: taxi_monthly</text>
+  <text x="54" y="88" class="detail">Month parameter · retries · failure and success run log</text>
+
+  <rect x="50" y="185" width="185" height="100" class="box"/>
+  <text x="72" y="222" class="title">TLC Parquet</text>
+  <text x="72" y="249" class="detail">Monthly source files</text>
+  <text x="72" y="270" class="detail">SHA-256 manifest</text>
+
+  <rect x="290" y="185" width="185" height="100" class="core"/>
+  <text x="312" y="222" class="title">Bronze Delta</text>
+  <text x="312" y="249" class="detail">Source month partitions</text>
+  <text x="312" y="270" class="detail">Ingestion audit columns</text>
+
+  <rect x="530" y="160" width="205" height="100" class="core"/>
+  <text x="552" y="197" class="title">Silver Delta</text>
+  <text x="552" y="224" class="detail">Typed, validated, deduplicated</text>
+  <text x="552" y="245" class="detail">Bounded Arrow batches</text>
+
+  <rect x="530" y="315" width="205" height="88" class="box"/>
+  <text x="552" y="350" class="title">Rejected Delta</text>
+  <text x="552" y="377" class="detail">Trip keys and reason codes</text>
+
+  <rect x="790" y="185" width="275" height="100" class="core"/>
+  <text x="812" y="222" class="title">PostgreSQL staging</text>
+  <text x="812" y="249" class="detail">trips · trip_rejections</text>
+  <text x="812" y="270" class="detail">Month replacement and counts</text>
+
+  <rect x="790" y="350" width="275" height="100" class="core"/>
+  <text x="812" y="387" class="title">dbt warehouse</text>
+  <text x="812" y="414" class="detail">Dimensions · fact_trip</text>
+  <text x="812" y="435" class="detail">Daily, hourly, rejection marts</text>
+
+  <rect x="790" y="515" width="275" height="92" class="output"/>
+  <text x="812" y="552" class="title">Metabase dashboards</text>
+  <text x="812" y="579" class="detail">Overview · zones · patterns · health</text>
+
+  <rect x="290" y="485" width="300" height="92" class="box"/>
+  <text x="312" y="522" class="title">Quality and run metrics</text>
+  <text x="312" y="549" class="detail">Reconciliation · rejects by reason</text>
+
+  <path d="M235 235 H282" class="flow"/>
+  <path d="M475 235 H522" class="flow"/>
+  <path d="M735 210 H782" class="flow"/>
+  <path d="M633 260 V307" class="flow"/>
+  <path d="M735 360 C760 360 760 265 782 265" class="flow"/>
+  <path d="M927 285 V342" class="flow"/>
+  <path d="M927 450 V507" class="flow"/>
+  <path d="M630 260 C630 435 570 440 570 477" class="flow"/>
+  <path d="M700 530 C750 530 750 425 782 425" class="flow"/>
+
+  <path d="M110 110 V170" class="orchestration"/>
+  <path d="M380 110 V170" class="orchestration"/>
+  <path d="M633 110 V145" class="orchestration"/>
+  <path d="M927 110 V170" class="orchestration"/>
+  <path d="M927 110 V335" class="orchestration"/>
+</svg>

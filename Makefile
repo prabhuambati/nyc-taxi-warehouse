@@ -12,4 +12,4 @@ run:
 	PYTHONPATH=src python3 -c "from lakehouse.bronze import write_bronze_delta; write_bronze_delta('$(PARQUET_PATH)', '$(MONTH)', '$(BRONZE_PATH)')"
 
 test:
-	@echo "Test placeholder - pytest coming in Phase 2"
+	PYTHONPATH=src python3 -m pytest -q
